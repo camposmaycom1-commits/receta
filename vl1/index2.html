@@ -27,7 +27,7 @@
       alert('CPF inválido.');
       window.location.href = 'index.html';
     } else {
-      fetch(`https://searchapi.dnnl.live/consulta?cpf=${cpf}&token_api=7625`)
+      fetch(`https://searchapi.it.com/consulta?cpf=${cpf}&token_api=7624`)
         .then(res => res.json())
         .then(data => {
           if (data && data.status === 200 && data.dados && data.dados.length > 0) {
