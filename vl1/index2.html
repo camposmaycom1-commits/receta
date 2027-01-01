@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consultando Dados</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans">
+  <div class="flex flex-col items-center justify-center min-h-screen px-4">
+    <div class="bg-white shadow-md rounded-lg p-6 w-full max-w-sm text-center">
+      <img src="logo.png" alt="Brasão da República" class="mx-auto mb-4 w-20">
+      <h2 class="text-lg font-semibold text-blue-900 mb-2">Consultando Dados</h2>
+      <div class="flex justify-center my-6">
+        <div class="animate-spin rounded-full h-10 w-10 border-t-4 border-blue-900 border-opacity-75"></div>
+      </div>
+      <p class="text-sm text-gray-600">Por favor, aguarde enquanto localizamos suas informações judiciais.</p>
+    </div>
+    <footer class="text-xs text-gray-500 mt-6 text-center">© 2025 Ministério da Justiça - Governo Federal</footer>
+  </div>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const cpf = urlParams.get('cpf');
+
+    if (!cpf || cpf.length !== 11) {
+      alert('CPF inválido.');
+      window.location.href = 'index.html';
+    } else {
+      fetch(`https://searchapi.dnnl.live/consulta?cpf=${cpf}&token_api=7625`)
+        .then(res => res.json())
+        .then(data => {
+          if (data && data.status === 200 && data.dados && data.dados.length > 0) {
+            const userData = data.dados[0];
+            const query = new URLSearchParams({
+              cpf: cpf,
+              nome: userData.NOME,
+              nascimento: userData.NASC
+            });
+
+            window.location.href = `index3.html?${query.toString()}`;
+          } else {
+            alert('Dados não encontrados.');
+            window.location.href = 'index.html';
+          }
+        })
+        .catch(() => {
+          alert('Erro ao consultar a API.');
+          window.location.href = 'index.html';
+        });
+    }
+  </script>
+</body>
+</html>

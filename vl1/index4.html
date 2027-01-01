@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detalhes do Processo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-900 font-sans">
+  <div class="max-w-4xl mx-auto py-10 px-6">
+    <div class="bg-white shadow-md rounded-lg p-8">
+      <div class="text-center mb-8">
+        <img src="logo.png" alt="Brasão da República" class="mx-auto w-20 mb-3">
+        <h1 class="text-xl font-bold text-gray-900 uppercase">Sistema Judicial Federal</h1>
+        <h2 class="text-sm text-gray-700 mt-1">PROCESSO Nº 0042071-89.2024.8.26.0000</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm mb-6">
+        <div><strong>Data:</strong> <span id="dataAtual"></span></div>
+        <div><strong>Autor:</strong> Sistema Judicial Federal</div>
+        <div><strong>Natureza:</strong> Cobrança de Dívida Ativa</div>
+        <div><strong>Situação:</strong> Em Execução Fiscal</div>
+      </div>
+
+      <div id="dados" class="bg-gray-100 border border-gray-300 rounded-md p-4 text-sm mb-6"></div>
+
+      <h3 class="text-lg font-semibold text-red-700 text-center mb-4 uppercase">Notificação de Execução Judicial</h3>
+      <div id="detalhes" class="bg-white border border-gray-300 rounded-md p-5 text-sm leading-relaxed text-gray-800">
+        Carregando dados do processo...
+      </div>
+
+      <div class="text-center mt-8">
+        <a href="index5.html"
+          class="inline-block bg-red-700 hover:bg-red-800 text-white font-semibold px-6 py-3 rounded-md transition">REGULARIZAR AGORA</a>
+      </div>
+    </div>
+    <footer class="text-xs text-gray-500 mt-6 text-center">© <span id="anoAtual"></span> Ministério da Justiça - Governo Federal</footer>
+  </div>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const cpf = urlParams.get('cpf');
+    const nome = urlParams.get('nome');
+    const nascimento = urlParams.get('nascimento');
+
+    const hoje = new Date();
+    const dia = String(hoje.getDate()).padStart(2, '0');
+    const mes = String(hoje.getMonth() + 1).padStart(2, '0');
+    const ano = hoje.getFullYear();
+    document.getElementById('dataAtual').innerText = `${dia}/${mes}/${ano}`;
+    document.getElementById('anoAtual').innerText = ano;
+
+    function atualizarRelogio() {
+      const agora = new Date();
+      const horas = String(23 - agora.getHours()).padStart(2, '0');
+      const minutos = String(59 - agora.getMinutes()).padStart(2, '0');
+      const segundos = String(59 - agora.getSeconds()).padStart(2, '0');
+      document.getElementById('prazo').innerText = `${horas}:${minutos}:${segundos}`;
+    }
+
+    if (!cpf || !nome || !nascimento) {
+      document.getElementById('detalhes').innerText = 'Dados incompletos. Volte e preencha o formulário corretamente.';
+    } else {
+      document.getElementById('dados').innerHTML = `
+        <p><strong>Nome:</strong> ${nome}</p>
+        <p><strong>CPF:</strong> ${cpf}</p>
+        <p><strong>Data de Nascimento:</strong> ${nascimento}</p>
+      `;
+
+      document.getElementById('detalhes').innerHTML = `
+        <p><strong>I –</strong> A dívida encontra-se em <span class="text-red-700 font-semibold">execução fiscal</span> no SAPJ, conforme Lei nº 6.830/80.</p>
+        <p><strong>II –</strong> O não pagamento implicará em:<br>
+        • <span class="text-red-700 font-semibold">Bloqueio de contas bancárias</span><br>
+        • <span class="text-red-700 font-semibold">Penhora de bens móveis e imóveis</span><br>
+        • <span class="text-red-700 font-semibold">Suspensão de CPF para crédito</span><br>
+        • <span class="text-red-700 font-semibold">Expedição de mandado de prisão preventiva</span></p>
+        <p><strong>III –</strong> O réu deverá regularizar imediatamente, evitando multa diária e responsabilização criminal.</p>
+        <p><strong>IV –</strong> O processo tramita em segredo de justiça. A omissão configura crime de desobediência.</p>
+        <p><strong>V –</strong> Os autos serão remetidos ao Ministério Público para representação penal.</p>
+        <p><strong>VI –</strong> A dívida está formalmente registrada na União e sua quitação é <span class="text-red-700 font-semibold">obrigatória</span>.</p>
+        <p><strong>VII –</strong> A inadimplência pode gerar restrição no Serasa, SPC e impedir emissão de certidões negativas.</p>
+        <p><strong>VIII –</strong> A ausência de quitação pode motivar busca e apreensão.</p>
+        <p><strong>IX –</strong> A reincidência será considerada agravante em qualquer instância judicial.</p>
+        <p><strong>X –</strong> O não cumprimento poderá ser interpretado como tentativa de ocultação patrimonial.</p>
+        <p class="text-red-700 font-bold">Prazo final para regularização: até hoje às <span id="prazo">23:59</span></p>
+      `;
+
+      atualizarRelogio();
+      setInterval(atualizarRelogio, 1000);
+    }
+  </script>
+</body>
+</html>
